@@ -49,7 +49,7 @@ from speech import (
 
 
 class TestKokoroInitializationFailure(unittest.TestCase):
-    def test_failure_wakes_waiting_requests_for_espeak_fallback(self):
+    def test_failure_signals_completion_and_keeps_espeak_fallback(self):
         for method in ('_speak_impl', 'speak_multilingual'):
             with self.subTest(method=method):
                 s = Speech.__new__(Speech)
@@ -65,38 +65,27 @@ class TestKokoroInitializationFailure(unittest.TestCase):
                 s.restart_sound_device = MagicMock()
                 s.pipeline = MagicMock()
                 status = MagicMock(pitch=100, rate=100)
+                status.voice.name = 'en-us'
                 args = (status, 'hello') if method == '_speak_impl' else ('hello',)
-                worker = threading.Thread(target=getattr(s, method), args=args,
-                                          daemon=True)
-                waiting = threading.Event()
-                real_wait = s._kokoro_ready.wait
-
-                def wait_for_kokoro(timeout=None):
-                    waiting.set()
-                    return real_wait(timeout)
 
                 with patch('speech.KOKORO_AVAILABLE', True), \
                         patch('speech.KPipeline', create=True,
                               side_effect=RuntimeError('initialization failed')), \
-                        patch.object(s._kokoro_ready, 'wait',
-                                     side_effect=wait_for_kokoro) as wait:
-                    try:
-                        worker.start()
-                        self.assertTrue(waiting.wait(timeout=2))
-                        wait.assert_called_once_with(timeout=30)
-                        s._setup_kokoro()
-                        worker.join(timeout=2)
-                        self.assertFalse(worker.is_alive(),
-                                         'Request waited for the Kokoro timeout')
-                        self.assertTrue(s._kokoro_failed)
-                        self.assertTrue(s._kokoro_ready.is_set())
+                        patch.object(s._kokoro_ready, 'wait') as wait:
+                    # Speech stays non-blocking during loading and after failure.
+                    for failed in (False, True):
+                        if failed:
+                            s._setup_kokoro()
+                            self.assertTrue(s._kokoro_failed)
+                            self.assertTrue(s._kokoro_ready.is_set())
+                        getattr(s, method)(*args)
                         s._build_pipeline.assert_called_once_with('espeak', _ESPEAK_SR)
                         s.restart_sound_device.assert_called_once_with()
                         self.assertEqual(s.pipeline.get_by_name('espeak').props.text,
                                          'hello')
-                    finally:
-                        s._kokoro_ready.set()
-                        worker.join(timeout=2)
+                        wait.assert_not_called()
+                        s._build_pipeline.reset_mock()
+                        s.restart_sound_device.reset_mock()
 
 
 class TestDetectLanguage(unittest.TestCase):
