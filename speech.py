@@ -40,6 +40,7 @@ PITCH_MIN = 0
 PITCH_MAX = 200
 RATE_MIN = 0
 RATE_MAX = 200
+DEFAULT_KOKORO_VOICE = 'af_heart'
 
 
 class Speech(GstSpeechPlayer):
@@ -70,7 +71,8 @@ class Speech(GstSpeechPlayer):
             'ff_siwis', 'hf_alpha', 'hf_beta', 'hm_omega', 'hm_psi',
             'if_sara', 'im_nicola', 'pf_dora', 'pm_alex', 'pm_santa'
         ]
-        self.current_kokoro_voice = 'af_heart'
+        self.current_kokoro_voice = DEFAULT_KOKORO_VOICE
+
 
         self._cb = {}
         for cb in ['peak', 'wave', 'idle']:
@@ -100,7 +102,10 @@ class Speech(GstSpeechPlayer):
             self.current_kokoro_voice = voice_name
             logger.debug(f"Kokoro voice set to: {voice_name}")
         else:
-            logger.warning(f"Invalid Kokoro voice: {voice_name}.")
+            logger.warning(
+                f"Invalid Kokoro voice: {voice_name}."
+                f"Falling back to default: {DEFAULT_KOKORO_VOICE}")
+            self.current_kokoro_voice = DEFAULT_KOKORO_VOICE
 
     def get_available_kokoro_voices(self):
         return self.kokoro_voices.copy()
