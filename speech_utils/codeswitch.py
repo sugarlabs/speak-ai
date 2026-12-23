@@ -108,9 +108,21 @@ def _latin_lang(base_lang):
     return base_lang if base_lang in _LATIN_LANGS else 'en-us'
 
 
+# Languages that share a script with the language _SCRIPT_TO_LANG names for
+# it. When the base language is one of these, a run in that script is the base
+# language: in "میرا name علی ہے" the Arabic-script words are Urdu, and labelling
+# them 'ar' would send them through Arabic G2P. Mirrors _SCRIPT_SIBLINGS in
+# speech.py, which is what made the base language 'ur' in the first place.
+_SCRIPT_SIBLINGS = {
+    'ARABIC': {'ur'},
+}
+
+
 def _lang_of_script(script, base_lang):
     if script == 'LATIN':
         return _latin_lang(base_lang)
+    if base_lang in _SCRIPT_SIBLINGS.get(script, ()):
+        return base_lang
     return _SCRIPT_TO_LANG.get(script, base_lang)
 
 

@@ -127,6 +127,19 @@ class TestSegmentation(unittest.TestCase):
             segment_by_script('الطالب Rahul في الفصل', 'ar'),
             [('ar', 'الطالب'), ('en-us', 'Rahul'), ('ar', 'في الفصل')])
 
+    def test_urdu_runs_stay_urdu(self):
+        # Urdu shares the Arabic block. Before _SCRIPT_SIBLINGS these runs
+        # came back as 'ar' and were read with Arabic G2P.
+        self.assertEqual(
+            segment_by_script('میرا name علی ہے', 'ur'),
+            [('ur', 'میرا'), ('en-us', 'name'), ('ur', 'علی ہے')])
+
+    def test_arabic_script_still_means_arabic_for_other_bases(self):
+        self.assertEqual(segment_by_script('مرحبا friend', 'en-us'),
+                         [('ar', 'مرحبا'), ('en-us', 'friend')])
+        self.assertEqual(segment_by_script('مرحبا friend', 'ar'),
+                         [('ar', 'مرحبا'), ('en-us', 'friend')])
+
     def test_known_limitation_english_in_devanagari(self):
         """Recorded, not fixed: टेबल routes to Hindi.
 
