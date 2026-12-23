@@ -22,6 +22,7 @@ ALIASES = {
     'sw': 'w',      # Swahili
     'qu': 'q',      # Quechua
     'gn': 'g',      # Guarani
+    'ur': 'u',      # Urdu
 }
 
 LANG_CODES = dict(
@@ -39,6 +40,7 @@ LANG_CODES = dict(
     w='sw',       # Swahili
     q='qu',       # Quechua
     g='gn',       # Guarani
+    u='ur',       # Urdu
 
     # pip install misaki[ja]
     j='Japanese',

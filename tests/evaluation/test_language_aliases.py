@@ -93,6 +93,7 @@ ESPEAK_LANGS = {
     'sw': 'Swahili',
     'qu': 'Quechua',
     'gn': 'Guarani',
+    'ur': 'Urdu',
 }
 
 
@@ -127,7 +128,7 @@ class TestAliasIntegrity(unittest.TestCase):
 
     def test_expected_languages_are_registered(self):
         """The set this project committed to supporting via Kokoro's G2P."""
-        for lang in ['es', 'fr-fr', 'hi', 'pt-br', 'zh', 'ar', 'sw', 'qu', 'gn']:
+        for lang in ['es', 'fr-fr', 'hi', 'pt-br', 'zh', 'ar', 'sw', 'qu', 'gn', 'ur']:
             self.assertIn(lang, ALIASES, f"'{lang}' is not registered in ALIASES")
 
 
