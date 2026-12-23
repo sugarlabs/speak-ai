@@ -193,6 +193,37 @@
           "sha256": ""
         }
       ]
+    },
+    "mms_ur": {
+      "filename": "mms/mms-tts-urd-script_arabic/model.safetensors",
+      "url": "https://huggingface.co/facebook/mms-tts-urd-script_arabic/resolve/main/model.safetensors",
+      "sha256": "2339cfcdbeb7199e2cd572cba666e28124434818917537939cd016e5ec65886d",
+      "size_mb": 145.24,
+      "upstream_version": "facebook/mms-tts-urd-script_arabic@main",
+      "language": "ur",
+      "backend": "mms",
+      "extra_files": [
+        {
+          "filename": "config.json",
+          "url": "https://huggingface.co/facebook/mms-tts-urd-script_arabic/resolve/main/config.json",
+          "sha256": "67fc1825dd729d7c90de1a56eff72eaa0c51cae0d3f5d7b7fa0d8bb250d81a66"
+        },
+        {
+          "filename": "vocab.json",
+          "url": "https://huggingface.co/facebook/mms-tts-urd-script_arabic/resolve/main/vocab.json",
+          "sha256": "82765f67c007b56448d0951375cf8aeef44d0c47e89851b834f3fbd2f487a746"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "url": "https://huggingface.co/facebook/mms-tts-urd-script_arabic/resolve/main/tokenizer_config.json",
+          "sha256": "48a070438d4663fb351c23949ca69e6c533460bea288e2943dd213fceb2c3544"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "url": "https://huggingface.co/facebook/mms-tts-urd-script_arabic/resolve/main/special_tokens_map.json",
+          "sha256": "b38bab08cc52c0a5a64df6f0cc60673697ed9761e78cd86189cd603fc21d232c"
+        }
+      ]
     }
   }
 }

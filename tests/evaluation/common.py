@@ -45,6 +45,7 @@ TIER_2 = {
     "sw": {"pl": "w", "voice": "hf_alpha", "name": "Swahili"},
     "qu": {"pl": "q", "voice": "hf_alpha", "name": "Quechua"},
     "gn": {"pl": "g", "voice": "hf_alpha", "name": "Guarani"},
+    "ur": {"pl": "u", "voice": "hf_alpha", "name": "Urdu"},
 }
 
 TIER_3 = {

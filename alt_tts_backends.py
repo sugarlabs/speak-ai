@@ -105,6 +105,10 @@ class MMSTTSBackend(FallbackTTSBackend):
         'sw': {'model': 'facebook/mms-tts-swh', 'name': 'Swahili', 'sr': 16000},
         'rw': {'model': 'facebook/mms-tts-kin', 'name': 'Kinyarwanda', 'sr': 16000},
         'ar': {'model': 'facebook/mms-tts-arb', 'name': 'Arabic', 'sr': 16000},
+        # Urdu in Urdu (Perso-Arabic) script. facebook/mms-tts-urd is not a
+        # checkpoint; MMS splits Urdu by script and this is the one that reads
+        # the script Urdu speakers actually type.
+        'ur': {'model': 'facebook/mms-tts-urd-script_arabic', 'name': 'Urdu', 'sr': 16000},
     }
 
     def __init__(self, lang_code):
@@ -268,6 +272,10 @@ LANGUAGE_BACKEND_PREFERENCE = {
     'sw': ['piper', 'primary', 'mms'],
     'rw': ['mms', 'primary'], 'gn': ['mms', 'primary'],
     'qu': ['mms', 'primary'], 'ay': ['mms', 'primary'],
+    # A native speaker compared all 18 corpus lines in MMS, Kokoro hf_alpha
+    # and Kokoro hm_omega: MMS was best on every line, hf_alpha had a clear
+    # Hindi accent, and hm_omega was the weakest. See #156.
+    'ur': ['mms', 'primary'],
 }
 
 

@@ -84,7 +84,7 @@ class TestSupportedLanguages(unittest.TestCase):
     def test_covers_the_eleven_target_languages_plus_english(self):
         codes = {code for _tier, code, _name, _endonym in LANGS}
         expected = {'en-us', 'hi', 'es', 'fr', 'pt-br', 'zh',
-                    'ar', 'sw', 'rw', 'qu', 'gn', 'ay'}
+                    'ar', 'sw', 'rw', 'qu', 'gn', 'ay', 'ur'}
         self.assertEqual(codes, expected, "language coverage drifted from the target set")
 
 

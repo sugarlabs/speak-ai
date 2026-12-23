@@ -63,7 +63,7 @@ class TestFallbackTTSBackend(unittest.TestCase):
 
 class TestMMSTTSBackend(unittest.TestCase):
     def test_supported_languages_keys(self):
-        expected = {'qu', 'gn', 'ay', 'sw', 'rw', 'ar'}
+        expected = {'qu', 'gn', 'ay', 'sw', 'rw', 'ar', 'ur'}
         self.assertEqual(set(MMSTTSBackend.SUPPORTED_LANGUAGES.keys()), expected)
 
     def test_supported_languages_values(self):

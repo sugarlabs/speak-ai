@@ -49,6 +49,8 @@ MANIFEST = os.path.join(ROOT, 'MANIFEST.json')
 KNOWN_MMS_CODES = {
     'arb', 'swh', 'kin', 'quz', 'quy', 'grn', 'gug', 'ayr',
     'hin', 'spa', 'fra', 'por', 'cmn', 'eng',
+    # MMS names some checkpoints by language and script.
+    'urd-script_arabic',
 }
 
 
@@ -60,7 +62,7 @@ def _mms_ids_from_backends():
     torch being installed on the runner.
     """
     src = open(BACKENDS_PY, encoding='utf-8').read()
-    return dict(re.findall(r"'(\w+)':\s*\{'model':\s*'facebook/mms-tts-(\w+)'", src))
+    return dict(re.findall(r"'(\w+)':\s*\{'model':\s*'facebook/mms-tts-([\w-]+)'", src))
 
 
 def _mms_ids_from_manifest():
@@ -70,7 +72,7 @@ def _mms_ids_from_manifest():
     for entry in models.values():
         if entry.get('backend') != 'mms':
             continue
-        m = re.search(r'facebook/mms-tts-(\w+)', entry['url'])
+        m = re.search(r'facebook/mms-tts-([\w-]+)', entry['url'])
         if m:
             out[entry['language']] = m.group(1)
     return out

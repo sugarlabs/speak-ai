@@ -146,6 +146,7 @@ SUPPORTED_LANGUAGES = [
     ('Basic (MMS)',     'qu',    'Quechua',      'Runa Simi'),
     ('Basic (MMS)',     'gn',    'Guarani',      "Avañe'ẽ"),
     ('Basic (MMS)',     'ay',    'Aymara',       'Aymar aru'),
+    ('Basic (MMS)',     'ur',    'Urdu',         'اردو'),
 ]
 
 # Whole-token hints for languages that share the Latin script, so they cannot
@@ -409,6 +410,7 @@ class Speech(GstSpeechPlayer):
         self._lang_voice_map = {
             'ar': 'hf_alpha', 'sw': 'hf_alpha', 'qu': 'hf_alpha',
             'gn': 'hf_alpha', 'rw': 'hf_alpha', 'ay': 'hf_alpha',
+            'ur': 'hf_alpha',
         }
 
         # Detected language -> (kokoro pipeline lang_code, default voice).
@@ -421,6 +423,7 @@ class Speech(GstSpeechPlayer):
             'it': ('i', 'if_sara'),
             'ar': ('r', 'hf_alpha'), 'sw': ('w', 'hf_alpha'),
             'qu': ('q', 'hf_alpha'), 'gn': ('g', 'hf_alpha'),
+            'ur': ('u', 'hf_alpha'),
         }
 
         # Language pinned by the selected persona, consulted only when the

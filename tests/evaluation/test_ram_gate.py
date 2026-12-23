@@ -57,7 +57,7 @@ sys.modules.setdefault('sugar3.speech', sugar3_speech)
 
 import speech as speech_mod  # noqa: E402
 
-NEURAL_LANGS = ['ar', 'sw', 'rw', 'qu', 'gn', 'ay']
+NEURAL_LANGS = ['ar', 'sw', 'rw', 'qu', 'gn', 'ay', 'ur']
 
 
 def make_speech(neural_allowed):
