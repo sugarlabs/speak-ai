@@ -44,6 +44,7 @@ SPEECH_PY = os.path.join(os.path.dirname(__file__), '..', '..', 'speech.py')
 
 _WANTED = {
     '_LANG_DETECT_RANGES', '_LATIN_HINTS', '_TOKEN_RE', '_APOSTROPHES',
+    '_SCRIPT_SIBLINGS',
 }
 _FUNCS = {'_detect_language', '_detect_language_or_none'}
 
@@ -154,6 +155,38 @@ class TestPositiveDetection(unittest.TestCase):
         ]:
             with self.subTest(want=want):
                 self.assertEqual(detect(text), want)
+
+
+class TestArabicScriptSiblings(unittest.TestCase):
+    """Urdu and Arabic share one Unicode block, so the range table alone
+    cannot tell them apart. Every Urdu line was detected as Arabic before
+    _SCRIPT_SIBLINGS, and read with Arabic G2P."""
+
+    def _corpus(self, lang):
+        path = os.path.join(os.path.dirname(__file__), 'corpora', f'{lang}.txt')
+        with open(path, encoding='utf-8') as f:
+            return [line.split('|', 1)[1].strip() for line in f
+                    if '|' in line and not line.startswith('#')]
+
+    def test_every_urdu_corpus_line_detects_as_urdu(self):
+        lines = self._corpus('ur')
+        self.assertEqual(len(lines), 18)
+        for line in lines:
+            with self.subTest(line=line):
+                self.assertEqual(detect(line), 'ur')
+
+    def test_arabic_corpus_still_detects_as_arabic(self):
+        for line in self._corpus('ar'):
+            with self.subTest(line=line):
+                self.assertEqual(detect(line), 'ar')
+
+    def test_one_urdu_only_letter_is_enough(self):
+        # Short replies matter most: a persona answering "Thank you" in Urdu.
+        self.assertEqual(detect('شکریہ'), 'ur')
+
+    def test_siblings_only_refine_their_own_script(self):
+        # An Urdu letter inside Devanagari text must not move it to Urdu.
+        self.assertEqual(detect('नमस्ते दोस्त ے'), 'hi')
 
 
 class TestUndetectedIsDistinguishable(unittest.TestCase):

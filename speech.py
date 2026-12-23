@@ -115,6 +115,17 @@ _LANG_DETECT_RANGES = [
     ('\u4E00', '\u9FFF', 'zh'),
 ]
 
+# Languages that share a script block with the language _LANG_DETECT_RANGES
+# assigns to it, told apart by letters the majority language never writes.
+# U+0600-U+06FF is the Arabic block, but Urdu uses the retroflex ٹ ڈ ڑ, the
+# nasal ں, aspiration ھ, and ہ and ے, none of which Arabic uses. Without this
+# every Urdu sentence detected as Arabic and went through Arabic G2P, which
+# reads some Urdu letters out by name. Any one of these letters is enough:
+# all 18 lines of corpora/ur.txt have one, and no line of corpora/ar.txt does.
+_SCRIPT_SIBLINGS = {
+    'ar': [('ur', frozenset('\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06D2'))],
+}
+
 # Languages the activity can speak, grouped by the engine that carries them.
 # The tier is what the UI groups by; `endonym` is the language's own name, so a
 # child sees their language written the way they know it rather than an English
@@ -203,6 +214,9 @@ def _detect_language_or_none(text: str) -> Optional[str]:
 
     if script_counts:
         dominant = max(script_counts, key=script_counts.get)
+        for sibling, letters in _SCRIPT_SIBLINGS.get(dominant, ()):
+            if any(char in letters for char in text):
+                return sibling
         return dominant
 
     # Match hint words as whole tokens, not substrings — otherwise e.g. the
