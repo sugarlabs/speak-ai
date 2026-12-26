@@ -147,7 +147,7 @@ class GGUFInference:
             return potential_instruction
 
         # Start with whole history, then if above, remove one by one
-        for i in range((len(self.conversation_history) - 1), -1, -1):
+        for i in range(1, len(self.conversation_history)):
             temp_history = self.conversation_history[i:]
             temp_str = ""
             for entry in temp_history:
